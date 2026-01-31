@@ -285,7 +285,7 @@ const ContactSection = () => {
                       </label>
                       <input
                         type="email"
-                        placeholder="abdidesalegn00@gmail.com"
+                        placeholder="abdidesalegndev@gmail.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="form-input w-full outline-none font-medium text-gray-900"
