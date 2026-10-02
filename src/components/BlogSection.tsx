@@ -3,8 +3,69 @@
 import { motion } from 'framer-motion';
 import { Brain, ChevronDown } from 'lucide-react';
 import { BLOG_POSTS } from '@/constants';
+import { useTheme } from '@/components/theme/ThemeProvider';
 
 const BlogSection = () => {
+  const { theme } = useTheme();
+  const isRetro = theme === 'retro';
+
+  if (isRetro) {
+    return (
+      <section
+        id="blog"
+        className="padretro-bg crt-wrap relative min-h-screen overflow-hidden font-terminal pt-28 pb-20 my-32"
+      >
+        <div className="crt-overlay absolute inset-0 pointer-events-none z-0"></div>
+        <div className="max-w-4xl mx-auto px-4 relative z-10 py-6">
+          <div className="win-window win95-shadow w-full">
+            <div className="win-titlebar flex items-center justify-between px-2 py-1">
+              <div className="flex items-center gap-1.5">
+                <Brain className="w-4 h-4" />
+                <span className="win-title text-xs">ARTICLES.INI - Notepad</span>
+              </div>
+              <div className="win-buttons flex gap-1">
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px]">
+                  _
+                </span>
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px]">
+                  []
+                </span>
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px] bg-[#ff0000] text-white">
+                  X
+                </span>
+              </div>
+            </div>
+
+            <div className="win-body p-1">
+              <div className="flex gap-1 px-1 pt-1">
+                <button className="btn-retro win95-inset px-1.5 py-0.5 text-[10px] font-bold">
+                  File
+                </button>
+                <button className="btn-retro win95-inset px-1.5 py-0.5 text-[10px] font-bold">
+                  Search
+                </button>
+              </div>
+
+              <div className="win-body p-2 win95-shadow mt-1">
+                {BLOG_POSTS.map((post) => (
+                  <div key={post.title} className="mb-2 pb-2 border-b border-[#808080] last:border-b-0 last:mb-0 last:pb-0">
+                    <p className="text-[11px] font-bold">&gt; {post.title}</p>
+                    <p className="text-[10px] crt-text">
+                      [{post.category}] {post.date} - {post.readTime} read
+                    </p>
+                    <p className="text-[10px] mt-0.5 opacity-85">{post.excerpt}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="text-[10px] px-2 py-1 text-right">{BLOG_POSTS.length} article(s)</div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="blog" className="pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72">
       <div className="center-section">
@@ -48,12 +109,10 @@ const BlogSection = () => {
                     </motion.div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                   </div>
-                  
+
                   <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col">
                     <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-4 sm:mb-5">
-                      <span className="article-category-btn">
-                        {post.category}
-                      </span>
+                      <span className="article-category-btn">{post.category}</span>
                       <span className="text-gray-500 text-xs sm:text-sm font-medium flex items-center gap-1">
                         <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -61,14 +120,14 @@ const BlogSection = () => {
                         {post.readTime} read
                       </span>
                     </div>
-                    
+
                     <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-4 sm:mb-5 text-black group-hover:text-orange-500 transition-colors">
                       {post.title}
                     </h3>
                     <p className="text-sm sm:text-base text-gray-600 mb-5 sm:mb-6 leading-relaxed flex-1">
                       {post.excerpt}
                     </p>
-                    
+
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 sm:gap-0 pt-4 sm:pt-5 border-t-2 border-gray-100">
                       <span className="text-gray-500 text-xs sm:text-sm font-semibold flex items-center gap-2">
                         <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

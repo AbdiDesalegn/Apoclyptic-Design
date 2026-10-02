@@ -1,9 +1,73 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { Briefcase } from 'lucide-react';
 import { EXPERIENCE } from '@/constants';
+import { useTheme } from '@/components/theme/ThemeProvider';
 
 const ExperienceSection = () => {
+  const { theme } = useTheme();
+  const isRetro = theme === 'retro';
+
+  if (isRetro) {
+    return (
+      <section
+        id="experience"
+        className="padretro-bg crt-wrap relative min-h-screen overflow-hidden font-terminal pt-28 pb-20 my-32"
+      >
+        <div className="crt-overlay absolute inset-0 pointer-events-none z-0"></div>
+        <div className="max-w-4xl mx-auto px-4 relative z-10 py-6">
+          <div className="win-window win95-shadow w-full">
+            <div className="win-titlebar flex items-center justify-between px-2 py-1">
+              <div className="flex items-center gap-1.5">
+                <Briefcase className="w-4 h-4" />
+                <span className="win-title text-xs">RESUME.TXT - Notepad</span>
+              </div>
+              <div className="win-buttons flex gap-1">
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px]">
+                  _
+                </span>
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px]">
+                  []
+                </span>
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px] bg-[#ff0000] text-white">
+                  X
+                </span>
+              </div>
+            </div>
+
+            <div className="win-body p-1">
+              <div className="win-body p-2 win95-shadow">
+                {EXPERIENCE.map((exp) => (
+                  <div key={exp.company} className="mb-2 pb-2 border-b border-[#808080] last:border-b-0 last:mb-0 last:pb-0">
+                    <p className="text-[11px] font-bold">
+                      &gt; {exp.position} @ {exp.company}
+                    </p>
+                    <p className="text-[10px] crt-text">
+                      [{exp.period}] {exp.location}
+                    </p>
+                    <ul className="mt-0.5">
+                      {exp.description.map((desc, i) => (
+                        <li key={i} className="text-[10px] flex gap-1">
+                          <span>*</span>
+                          <span className="opacity-90">{desc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="text-[10px] px-2 py-1 text-right">
+              {EXPERIENCE.length} record(s)
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="experience" className="pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72">
       <div className="center-section">
@@ -26,7 +90,7 @@ const ExperienceSection = () => {
           <div className="relative">
             {/* Main Timeline Line */}
             <div className="absolute left-8 sm:left-12 top-0 bottom-0 w-1 bg-gradient-to-b from-orange-500 via-orange-400 to-orange-500 rounded-full shadow-lg"></div>
-            
+
             <div className="space-y-12 sm:space-y-16 md:space-y-20">
               {EXPERIENCE.map((exp, index) => (
                 <motion.div
@@ -72,7 +136,7 @@ const ExperienceSection = () => {
                           {exp.location}
                         </p>
                       </div>
-                      
+
                       {/* Description */}
                       <div className="space-y-4 sm:space-y-5">
                         {exp.description.map((desc, descIndex) => (

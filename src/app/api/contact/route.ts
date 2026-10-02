@@ -1,9 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const TELEGRAM_BOT_TOKEN = '8325550451:AAFW2IrdFy9oAOZJ-ymg6ZFZnFCxFBvLt0U';
-const TELEGRAM_CHAT_ID = '1481941392'; // Your actual Telegram chat ID
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
 export async function POST(request: NextRequest) {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    console.error(
+      'Telegram credentials missing: set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.'
+    );
+    return NextResponse.json(
+      { error: 'Contact form is not configured' },
+      { status: 503 }
+    );
+  }
+
   try {
     const { name, email, message, metadata } = await request.json();
     
@@ -158,7 +168,6 @@ ${metadata ? `
         }
       } else {
         console.error('Response status:', telegramResponse.status);
-        console.error('Chat ID used:', TELEGRAM_CHAT_ID);
         return NextResponse.json(
           { error: `Failed to send message: ${errorData.description || 'Unknown error'}` },
           { status: 500 }

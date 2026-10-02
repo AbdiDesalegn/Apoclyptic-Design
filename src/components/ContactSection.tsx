@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Mail, ChevronDown, CheckCircle, XCircle, Loader2 } from 'lucide-react';
 import { CONTACT_INFO, SOCIAL_LINKS } from '@/constants';
 import { FormData } from '@/types';
+import { useTheme } from '@/components/theme/ThemeProvider';
 
 const ContactSection = () => {
   const [formData, setFormData] = useState<FormData>({
@@ -13,12 +14,15 @@ const ContactSection = () => {
     subject: '',
     message: ''
   });
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [notification, setNotification] = useState<{
     type: 'success' | 'error' | null;
     message: string;
   }>({ type: null, message: '' });
+
+  const { theme } = useTheme();
+  const isRetro = theme === 'retro';
 
   const getBrowserMetadata = () => {
     const userAgent = navigator.userAgent;
@@ -27,11 +31,11 @@ const ContactSection = () => {
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const screenResolution = `${screen.width}x${screen.height}`;
     const referrer = document.referrer || 'Direct';
-    
+
     // Parse browser info
     let browserName = 'Unknown';
     let browserVersion = 'Unknown';
-    
+
     if (userAgent.includes('Chrome')) {
       browserName = 'Chrome';
       const match = userAgent.match(/Chrome\/(\d+\.\d+)/);
@@ -49,11 +53,11 @@ const ContactSection = () => {
       const match = userAgent.match(/Edge\/(\d+\.\d+)/);
       browserVersion = match ? match[1] : 'Unknown';
     }
-    
+
     // Parse OS info
     let osName = 'Unknown';
     let osVersion = 'Unknown';
-    
+
     if (userAgent.includes('Windows')) {
       osName = 'Windows';
       if (userAgent.includes('Windows NT 10.0')) osVersion = '10/11';
@@ -75,7 +79,7 @@ const ContactSection = () => {
       const match = userAgent.match(/OS (\d+[._]\d+)/);
       osVersion = match ? match[1].replace('_', '.') : 'Unknown';
     }
-    
+
     return {
       userAgent,
       platform,
@@ -95,14 +99,14 @@ const ContactSection = () => {
     e.preventDefault();
     setIsSubmitting(true);
     setNotification({ type: null, message: '' });
-    
+
     try {
       const metadata = getBrowserMetadata();
       const formDataWithMetadata = {
         ...formData,
         metadata
       };
-      
+
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
@@ -135,6 +139,126 @@ const ContactSection = () => {
       setIsSubmitting(false);
     }
   };
+
+  if (isRetro) {
+    return (
+      <section
+        id="contact"
+        className="padretro-bg crt-wrap relative min-h-screen overflow-hidden font-terminal pt-28 pb-20 my-32"
+      >
+        <div className="crt-overlay absolute inset-0 pointer-events-none z-0"></div>
+        <div className="max-w-4xl mx-auto px-4 relative z-10 py-6 space-y-6">
+          <div className="win-window win95-shadow w-full">
+            <div className="win-titlebar flex items-center justify-between px-2 py-1">
+              <div className="flex items-center gap-1.5">
+                <Mail className="w-4 h-4" />
+                <span className="win-title text-xs">New Mail Message - MAPI</span>
+              </div>
+              <div className="win-buttons flex gap-1">
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px]">
+                  _
+                </span>
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px]">
+                  []
+                </span>
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px] bg-[#ff0000] text-white">
+                  X
+                </span>
+              </div>
+            </div>
+
+            <div className="win-body p-2">
+              <div className="win95-inset mb-1 flex items-center gap-1 px-1">
+                <span className="text-[10px] font-bold">To:</span>
+                <span className="flex-1 bg-white win95-inset px-1 text-[10px]">
+                  {CONTACT_INFO.find((c) => c.label.toLowerCase().includes('email'))?.value ?? 'abdi@localhost'}
+                </span>
+              </div>
+              <div className="win95-inset mb-1 flex items-center gap-1 px-1">
+                <span className="text-[10px] font-bold">Subj:</span>
+                <input
+                  type="text"
+                  value={formData.subject}
+                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  className="form-input win95-inset flex-1 px-1 text-[10px] outline-none"
+                  placeholder="Project Collaboration"
+                />
+              </div>
+
+              <div className="flex gap-1 mb-1">
+                <button className="btn-retro win95-inset px-2 py-0.5 text-[10px] font-bold">
+                  Save
+                </button>
+                <button className="btn-retro win95-inset px-2 py-0.5 text-[10px] font-bold">
+                  Attach
+                </button>
+              </div>
+
+              <textarea
+                rows={5}
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className="form-textarea win95-inset w-full p-1 text-[10px] outline-none"
+                placeholder="Type your message here..."
+              />
+
+              {notification.type && (
+                <p className="text-[10px] mt-1 crt-text">
+                  {notification.type === 'success' ? '[OK]' : '[ERR]'} {notification.message}
+                </p>
+              )}
+
+              <div className="flex gap-1 mt-2 justify-end">
+                <button className="btn-retro btn-retro-primary win95-inset px-3 py-0.5 text-[10px] font-bold">
+                  Send
+                </button>
+                <button className="btn-retro win95-inset px-3 py-0.5 text-[10px] font-bold">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="win-window win95-shadow w-full">
+            <div className="win-titlebar flex items-center justify-between px-2 py-1">
+              <span className="win-title text-xs">CONTACT.LNK</span>
+              <div className="win-buttons flex gap-1">
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px] bg-[#ff0000] text-white">
+                  X
+                </span>
+              </div>
+            </div>
+            <div className="win-body p-2">
+              {CONTACT_INFO.map(({ label, value, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="flex items-center gap-2 px-1 py-0.5 hover:bg-[#000080] hover:text-white transition-colors"
+                >
+                  <span className="text-[10px] font-bold">{label}:</span>
+                  <span className="text-[10px] truncate">{value}</span>
+                </a>
+              ))}
+              <div className="flex gap-1 mt-2 pt-1 border-t border-[#808080]">
+                {SOCIAL_LINKS.map(({ Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="btn-retro win95-inset w-6 h-6 inline-flex items-center justify-center"
+                  >
+                    <Icon className="w-3 h-3" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="contact" className="pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72">
@@ -193,11 +317,11 @@ const ContactSection = () => {
               >
                 {/* Background gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-50/30 via-transparent to-blue-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                
+
                 {/* Floating particles effect */}
                 <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-gradient-to-br from-orange-400/20 to-orange-600/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 bg-gradient-to-br from-blue-400/20 to-blue-600/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                
+
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8 md:mb-10">
                     <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg">
@@ -210,7 +334,7 @@ const ContactSection = () => {
                       <p className="text-gray-600 font-medium text-sm sm:text-base">Let's stay connected</p>
                     </div>
                   </div>
-                  
+
                   <div className="flex gap-2 sm:gap-3 md:gap-4 lg:gap-6 justify-center flex-wrap">
                     {SOCIAL_LINKS.map(({ Icon, href, label, color }) => (
                       <motion.a
@@ -242,11 +366,11 @@ const ContactSection = () => {
               <div className="contact-form-card glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 xl:p-16 w-full relative">
                 {/* Background gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-50/30 via-transparent to-blue-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                
+
                 {/* Floating particles effect */}
                 <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-gradient-to-br from-orange-400/20 to-orange-600/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 bg-gradient-to-br from-blue-400/20 to-blue-600/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                
+
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8 md:mb-10">
                     <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg">
@@ -257,7 +381,7 @@ const ContactSection = () => {
                       <p className="text-gray-600 font-medium text-sm sm:text-base">Let's start a conversation</p>
                     </div>
                   </div>
-                  
+
                   <div className="space-y-7 sm:space-y-8">
                     <div>
                       <label className="block text-sm sm:text-base md:text-lg font-bold text-gray-800 mb-4 sm:mb-5 flex items-center gap-3 sm:gap-4">
@@ -275,7 +399,7 @@ const ContactSection = () => {
                         required
                       />
                     </div>
-                    
+
                     <div>
                       <label className="block text-sm sm:text-base md:text-lg font-bold text-gray-800 mb-4 sm:mb-5 flex items-center gap-3 sm:gap-4">
                         <svg className="w-3 h-3 sm:w-4 sm:h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -292,7 +416,7 @@ const ContactSection = () => {
                         required
                       />
                     </div>
-                    
+
                     <div>
                       <label className="block text-sm sm:text-base md:text-lg font-bold text-gray-800 mb-4 sm:mb-5 flex items-center gap-3 sm:gap-4">
                         <svg className="w-3 h-3 sm:w-4 sm:h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -309,7 +433,7 @@ const ContactSection = () => {
                         required
                       />
                     </div>
-                    
+
                     <div>
                       <label className="block text-sm sm:text-base md:text-lg font-bold text-gray-800 mb-4 sm:mb-5 flex items-center gap-3 sm:gap-4">
                         <svg className="w-3 h-3 sm:w-4 sm:h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -326,7 +450,7 @@ const ContactSection = () => {
                         required
                       />
                     </div>
-                    
+
                     {/* Notification */}
                     {notification.type && (
                       <motion.div

@@ -2,8 +2,65 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { GraduationCap } from 'lucide-react';
+import { useTheme } from '@/components/theme/ThemeProvider';
 
 const EducationSection = () => {
+  const { theme } = useTheme();
+  const isRetro = theme === 'retro';
+
+  if (isRetro) {
+    return (
+      <section className="padretro-bg crt-wrap relative min-h-screen overflow-hidden font-terminal pt-28 pb-20 my-32">
+        <div className="crt-overlay absolute inset-0 pointer-events-none z-0"></div>
+        <div className="max-w-4xl mx-auto px-4 relative z-10 py-6">
+          <div className="win-window win95-shadow w-full">
+            <div className="win-titlebar flex items-center justify-between px-2 py-1">
+              <div className="flex items-center gap-1.5">
+                <GraduationCap className="w-4 h-4" />
+                <span className="win-title text-xs">EDU.HTML - Notepad</span>
+              </div>
+              <div className="win-buttons flex gap-1">
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px]">
+                  _
+                </span>
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px]">
+                  []
+                </span>
+                <span className="btn-retro win95-inset inline-flex items-center justify-center w-5 h-5 text-[10px] bg-[#ff0000] text-white">
+                  X
+                </span>
+              </div>
+            </div>
+
+            <div className="win-body p-1">
+              <div className="flex gap-1 px-1 pt-1">
+                <button className="btn-retro win95-inset px-1.5 py-0.5 text-[10px] font-bold">File</button>
+                <button className="btn-retro win95-inset px-1.5 py-0.5 text-[10px] font-bold">Edit</button>
+              </div>
+
+              <div className="win-body p-2 win95-shadow mt-1">
+                <p className="text-[11px] font-bold">&lt;B&gt;Bachelor of Science&lt;/B&gt;</p>
+                <p className="text-[11px] crt-text">&lt;I&gt;Computer Science &amp; Engineering&lt;/I&gt;</p>
+                <p className="text-[10px] mt-1">Adama Science and Technology University</p>
+                <p className="text-[10px] opacity-80">2021 - 2025</p>
+                <p className="text-[10px] mt-2 leading-snug">
+                  Comprehensive study of computer science fundamentals, software engineering,
+                  advanced mathematics, and computational physics. Specialized coursework in
+                  machine learning, cybersecurity implementations, and full-stack development.
+                </p>
+                <p className="text-[10px] mt-1 opacity-80">{'// developed expertise in React Native, MERN stack'}</p>
+                <p className="text-[10px] mt-2">&lt;/BODY&gt;</p>
+              </div>
+            </div>
+
+            <div className="text-[10px] px-2 py-1 text-right">Ln 1, Col 1</div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72 grid-bg">
       <div className="center-section">
@@ -33,11 +90,11 @@ const EducationSection = () => {
               <div className="education-card glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 xl:p-16 relative overflow-hidden">
                 {/* Background gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-50/20 via-transparent to-blue-50/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                
+
                 {/* Floating particles effect */}
                 <div className="absolute top-4 right-4 sm:top-6 sm:right-6 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-orange-400/15 to-orange-600/15 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-gradient-to-br from-blue-400/15 to-blue-600/15 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                
+
                 <div className="relative z-10 flex flex-col lg:flex-row items-start gap-8 sm:gap-10 md:gap-12 lg:gap-16">
                   {/* Photo Section */}
                   <motion.div
@@ -61,7 +118,7 @@ const EducationSection = () => {
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-br from-orange-400/30 to-red-400/30 rounded-xl sm:rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10"></div>
                   </motion.div>
-                  
+
                   {/* Content Section */}
                   <div className="flex-1 space-y-6 sm:space-y-8">
                     <div className="space-y-4 sm:space-y-6">
@@ -81,13 +138,13 @@ const EducationSection = () => {
                         </div>
                       </div>
                     </div>
-                    
+
                     <div className="bg-white/60 backdrop-blur-sm rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 border-2 border-gray-100 hover:border-orange-500 transition-all">
                       <p className="text-gray-800 leading-relaxed text-sm sm:text-base md:text-lg font-medium">
-                        Comprehensive study of computer science fundamentals, software engineering, 
-                        advanced mathematics, and computational physics. Specialized coursework in 
-                        machine learning, cybersecurity implementations, and full-stack development. 
-                        Developed expertise in React Native mobile development, MERN stack applications, 
+                        Comprehensive study of computer science fundamentals, software engineering,
+                        advanced mathematics, and computational physics. Specialized coursework in
+                        machine learning, cybersecurity implementations, and full-stack development.
+                        Developed expertise in React Native mobile development, MERN stack applications,
                         and computational physics using machine learning tools.
                       </p>
                     </div>

@@ -1,25 +1,32 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
-const TELEGRAM_BOT_TOKEN = '8325550451:AAFW2IrdFy9oAOZJ-ymg6ZFZnFCxFBvLt0U';
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 
 export async function GET() {
+  if (!TELEGRAM_BOT_TOKEN) {
+    return NextResponse.json(
+      { error: 'TELEGRAM_BOT_TOKEN is not set' },
+      { status: 503 }
+    );
+  }
+
   try {
     // Get bot info
     const botInfoResponse = await fetch(
       `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe`
     );
-    
+
     const botInfo = await botInfoResponse.json();
-    
+
     return NextResponse.json({
-      botInfo,
-      message: 'Bot info retrieved successfully. Check the console for details.',
+      ok: botInfo.ok,
+      username: botInfo.result?.username,
+      message: 'Bot info retrieved successfully.',
       instructions: [
         '1. Start a chat with your bot on Telegram',
         '2. Send any message to your bot',
-        '3. Visit: https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/getUpdates',
-        '4. Look for "chat":{"id": NUMBER} in the response',
-        '5. Use that number as your TELEGRAM_CHAT_ID'
+        '3. Call getUpdates with your bot token and read the "chat":{"id": NUMBER} value',
+        '4. Set that number as your TELEGRAM_CHAT_ID environment variable'
       ]
     });
   } catch (error) {
