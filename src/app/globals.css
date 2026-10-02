@@ -1273,7 +1273,43 @@ html[data-theme="retro"] .page-shell {
   cursor: pointer;
 }
 .logo-first { color: var(--color-text); }
+.logo-head  { color: var(--color-text); }
 .logo-dot   { color: var(--color-accent); }
+
+/* ---------- Nav shell ----------
+   The nav wrapper/bar used to carry these names with no matching rules, which
+   left it unpositioned and un-laid-out. Theme-specific skins live further down
+   (.modern-bar in modern.css, .retro-taskbar in the Win95 block below). */
+.retro-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+/* Win95 taskbar skin */
+.nav-inner.retro-taskbar {
+  background: var(--win-silver);
+  border-bottom: 2px solid var(--win-dark);
+  box-shadow: inset 0 1px 0 var(--win-light);
+  padding: 0.25rem 0.5rem;
+  gap: 0.5rem;
+}
+.nav-inner.retro-taskbar .logo { font-family: var(--font-terminal); }
+.nav-inner.retro-taskbar .logo-head,
+.nav-inner.retro-taskbar .logo-dot { color: var(--win-foreground); }
+.nav-inner.retro-taskbar .nav-right { gap: 0.4rem; }
 
 /* ---------- Nav layout helpers ---------- */
 .nav-left,
@@ -1353,7 +1389,7 @@ html[data-theme="retro"] .page-shell {
 .mobile-social {
   display: flex;
   justify-content: center;
-  gap: 625rem;
+  gap: 0.625rem;
   margin-top: 0.5rem;
 }
 .mobile-social-link {
@@ -1403,6 +1439,9 @@ html[data-theme="retro"] .page-shell {
 .win-window .win-titlebar { display:flex; align-items:center; justify-content:space-between; }
 .win-buttons { display:flex; gap:7px; align-items:center; }
 .win-btn-control { width:20px; height:20px; border:1px solid var(--win-foreground); border-radius:2px; background:var(--win-btnface); box-shadow:inset -1px -1px 0 var(--win-dark), inset 1px 1px 0 var(--win-light); font-size:11px; line-height:1; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.win-btn-control.close { background:#c0c0c0; color:#000; }
+.win-btn-control.close:active,
+.win-btn-control.close:hover { background:#ff0000; color:#fff; }
 .win-body { flex:1; background:var(--win-btnface); color:var(--win-foreground); }
 .crt-wrap { position:relative; }
 .crt-overlay { pointer-events:none; }

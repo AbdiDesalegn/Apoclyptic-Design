@@ -1,12 +1,60 @@
 'use client';
-import { motion } from 'framer-motion';
-import { Lock, ChevronDown } from 'lucide-react';
+
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Lock, ChevronDown, Mail, ArrowUpRight } from 'lucide-react';
 import { SOCIAL_LINKS } from '@/constants';
 import { useTheme } from './theme/ThemeProvider';
+
+/* Masked line-by-line rise. Each line slides up from behind its own mask. */
+const RevealLine = ({
+  children,
+  delay = 0,
+  className = '',
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) => (
+  <span className="reveal-mask">
+    <motion.span
+      className={className}
+      initial={{ y: '115%' }}
+      animate={{ y: 0 }}
+      transition={{ duration: 1.1, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.span>
+  </span>
+);
+
+const MARQUEE = [
+  'React Native',
+  'MERN',
+  'TypeScript',
+  'Computational Physics',
+  'Machine Learning',
+  'Next.js',
+  'Cybersecurity',
+  'Python',
+];
 
 const HeroSection = () => {
   const { theme } = useTheme();
   const isRetro = theme === 'retro';
+
+  const ref = useRef<HTMLElement>(null);
+
+  // Scroll-linked depth. Every hook stays above the retro early-return.
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start start', 'end start'],
+  });
+  const yCopy = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const yCue = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const copyFade = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+  const yBlobs = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const blobScale = useTransform(scrollYProgress, [0, 1], [1, 1.18]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -109,59 +157,153 @@ const HeroSection = () => {
   }
 
   return (
-    <section className="hero-modern flex items-center justify-center min-h-screen text-center px-6" id="hero">
+    <section
+      ref={ref}
+      id="hero"
+      className="aurora-canvas flex items-center min-h-[100svh] relative"
+      aria-labelledby="hero-title"
+    >
+      {/* Drifting light blooms */}
+      <motion.div style={{ y: yBlobs, scale: blobScale }} className="absolute inset-0" aria-hidden="true">
+        <div className="aurora-blob aurora-blob--1" />
+        <div className="aurora-blob aurora-blob--2" />
+        <div className="aurora-blob aurora-blob--3" />
+        <div className="aurora-blob aurora-blob--4" />
+      </motion.div>
+      <div className="grain-overlay" aria-hidden="true" />
+
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        className="max-w-4xl"
+        style={{ y: yCopy, opacity: copyFade }}
+        className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-8 py-28 sm:py-32"
       >
-        <div className="text-sm font-medium text-gray-500 mb-6 tracking-wide">
-          Hi, I&apos;m
-        </div>
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4">
-          <span className="text-gradient">Abdi Desalegn</span>
+        {/* Availability */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-9 sm:mb-12"
+        >
+          <span className="pill-dark">
+            <span className="glow-dot" aria-hidden="true" />
+            Available for new work
+          </span>
+        </motion.div>
+
+        {/* Kinetic name */}
+        <h1
+          id="hero-title"
+          className="font-bold tracking-tight leading-[0.92] text-[clamp(3rem,10.5vw,8.5rem)] mb-7 sm:mb-9"
+        >
+          <span className="block text-white">
+            <RevealLine delay={0.05}>Abdi</RevealLine>
+          </span>
+          <span className="block text-shine">
+            <RevealLine delay={0.17}>Desalegn</RevealLine>
+          </span>
         </h1>
-        <p className="text-xl sm:text-2xl text-gray-600 mb-3">Developer / Research Enthusiast</p>
-        <p className="text-gray-500 mb-8 text-lg">
-          Building secure, intelligent full-stack apps and exploring the physics behind them.
+
+        {/* Role */}
+        <p className="text-xl sm:text-2xl lg:text-3xl font-light text-white/90 mb-7 sm:mb-9 max-w-3xl leading-snug">
+          <RevealLine delay={0.32}>Developer / Research Enthusiast</RevealLine>
         </p>
 
-        <div className="flex justify-center gap-3 flex-wrap">
+        {/* Substance + keywords */}
+        <motion.p
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.95, delay: 0.46, ease: [0.16, 1, 0.3, 1] }}
+          className="text-sm sm:text-base lg:text-lg text-white/60 leading-relaxed max-w-2xl mb-10 sm:mb-12"
+        >
+          Computer Science and Engineering graduate building secure, intelligent products —{' '}
+          <span className="text-white/90 font-medium">mobile development</span> with React Native,{' '}
+          <span className="text-white/90 font-medium">MERN full-stack</span> web apps, and{' '}
+          <span className="text-white/90 font-medium">computational physics</span> using machine
+          learning tools.
+        </motion.p>
+
+        {/* Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.95, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-12 sm:mb-16"
+        >
           <motion.a
             href="#projects"
             whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.96 }}
-            className="btn-primary"
+            whileTap={{ scale: 0.97 }}
+            className="btn-glow"
           >
             View Projects
+            <ArrowUpRight className="w-4 h-4" />
           </motion.a>
           <motion.a
             href="#contact"
             whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.96 }}
-            className="btn-secondary"
+            whileTap={{ scale: 0.97 }}
+            className="btn-ghost"
           >
+            <Mail className="w-4 h-4" />
             Contact Me
           </motion.a>
-        </div>
+        </motion.div>
 
-        <div className="flex justify-center gap-5 mt-12">
+        {/* Social */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.78 }}
+          className="flex items-center gap-3 sm:gap-4 flex-wrap"
+        >
           {SOCIAL_LINKS.map(({ Icon, href, label }) => (
             <motion.a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.15, y: -3 }}
-              className="text-gray-500 hover:text-orange-500 transition-colors"
+              whileHover={{ y: -5, scale: 1.08 }}
+              className="card-dark w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center text-white/70 hover:text-white"
               aria-label={label}
             >
-              <Icon className="w-6 h-6" />
+              <Icon className="w-5 h-5" />
             </motion.a>
           ))}
-        </div>
+        </motion.div>
       </motion.div>
+
+      {/* Skill marquee */}
+      <div className="absolute bottom-0 inset-x-0 z-10 border-t border-white/10 bg-black/20 backdrop-blur-sm py-3.5 overflow-hidden">
+        <div className="marquee-track flex w-max gap-10 sm:gap-14">
+          {[...MARQUEE, ...MARQUEE].map((item, i) => (
+            <span
+              key={`${item}-${i}`}
+              className="flex items-center gap-10 sm:gap-14 text-xs sm:text-[13px] uppercase tracking-[0.2em] text-white/45 whitespace-nowrap font-medium"
+            >
+              {item}
+              <span className="w-1 h-1 rounded-full bg-[#ff6b35]/70" aria-hidden="true" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Scroll cue */}
+      <motion.button
+        style={{ y: yCue }}
+        onClick={() => scrollTo('about')}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 1 }}
+        className="absolute bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-white/45 hover:text-white transition-colors"
+        aria-label="Scroll to about"
+      >
+        <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+        <motion.span
+          animate={{ y: [0, 7, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ChevronDown className="w-4 h-4" />
+        </motion.span>
+      </motion.button>
     </section>
   );
 };

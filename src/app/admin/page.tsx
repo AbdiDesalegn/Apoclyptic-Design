@@ -36,7 +36,7 @@ const AdminLogin = () => {
       } else {
         setError(data.error || 'Invalid credentials. Please try again.');
       }
-    } catch (err) {
+    } catch {
       setError('An error occurred. Please try again.');
     } finally {
       setIsLoading(false);

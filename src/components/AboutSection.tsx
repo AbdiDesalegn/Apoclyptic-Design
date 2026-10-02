@@ -76,7 +76,9 @@ const AboutSection = () => {
   }
 
   return (
-    <section id="about" className="pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72">
+    <section id="about" className="aurora-light pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72">
+      <div className="aurora-orb aurora-orb--warm" aria-hidden="true" />
+      <div className="aurora-orb aurora-orb--rose" aria-hidden="true" />
       <motion.div className="center-section">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -85,6 +87,7 @@ const AboutSection = () => {
           viewport={{ once: true }}
           className="section-header"
         >
+          <span className="section-eyebrow">Profile</span>
           <h2 className="section-title">About Me</h2>
           <div className="section-divider"></div>
           <p className="section-subtitle">

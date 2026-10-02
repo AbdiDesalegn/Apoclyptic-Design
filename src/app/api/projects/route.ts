@@ -7,7 +7,7 @@ export async function GET() {
       orderBy: { createdAt: 'desc' }
     });
     return NextResponse.json(projects);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to fetch projects' },
       { status: 500 }
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json(project, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to create project' },
       { status: 500 }

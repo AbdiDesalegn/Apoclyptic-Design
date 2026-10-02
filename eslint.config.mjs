@@ -10,6 +10,21 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // Global ignores must live in their own object. Previously these sat
+  // alongside `rules`, where flat config treats them as rule-scoped and
+  // .next/ build output ended up being linted (470 bogus errors).
+  {
+    ignores: [
+      "node_modules/**",
+      ".next/**",
+      "out/**",
+      "build/**",
+      "next-env.d.ts",
+      "generate-logo-images.js",
+      "generate-og-image-with-photo.js",
+      "setup-env.js",
+    ],
+  },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {
@@ -17,13 +32,6 @@ const eslintConfig = [
       "react/jsx-key": "warn",
       "@typescript-eslint/no-unused-vars": "warn",
     },
-    ignores: [
-      "node_modules/**",
-      ".next/**",
-      "out/**",
-      "build/**",
-      "next-env.d.ts",
-    ],
   },
 ];
 

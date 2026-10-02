@@ -1,0 +1,754 @@
+/* ==========================================================================
+   Modern "Aurora" artistic layer
+   --------------------------------------------------------------------------
+   Every rule here is scoped to html[data-theme="modern"] so the Windows 95
+   retro theme is completely unaffected. Imported from the root layout after
+   globals.css.
+
+   Motif: a deep void canvas lit by slow-drifting aurora blooms, fine film
+   grain for texture, and oversized kinetic typography.
+   ========================================================================== */
+
+html[data-theme="modern"] {
+  --ink: #ffffff;
+  --ink-soft: rgba(255, 255, 255, 0.74);
+  --ink-muted: rgba(255, 255, 255, 0.5);
+  --void: #05060b;
+  --void-2: #0b0a14;
+
+  --aurora-1: #ff6b35;
+  --aurora-2: #e11d48;
+  --aurora-3: #7c3aed;
+  --aurora-4: #22d3ee;
+
+  --dark-surface: rgba(255, 255, 255, 0.045);
+  --dark-surface-2: rgba(255, 255, 255, 0.075);
+  --dark-border: rgba(255, 255, 255, 0.1);
+  --dark-border-hi: rgba(255, 107, 53, 0.5);
+  --dark-shadow: 0 34px 90px -34px rgba(0, 0, 0, 0.92);
+}
+
+/* --------------------------------------------------------------------------
+   Canvas
+   -------------------------------------------------------------------------- */
+
+.aurora-canvas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(125% 85% at 50% -12%, #1a1440 0%, transparent 58%),
+    linear-gradient(180deg, var(--void) 0%, var(--void-2) 46%, var(--background) 100%);
+}
+
+/* Solid dark band used for non-hero sections so they read as one night sky. */
+.aurora-canvas--band {
+  background:
+    radial-gradient(90% 70% at 12% 0%, rgba(124, 58, 237, 0.22) 0%, transparent 55%),
+    radial-gradient(80% 65% at 88% 12%, rgba(255, 107, 53, 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, var(--void-2) 0%, #08070f 100%);
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.aurora-blob--1 {
+  width: 44rem;
+  height: 44rem;
+  top: -16rem;
+  left: -10rem;
+  background: radial-gradient(circle at 32% 32%, var(--aurora-1) 0%, transparent 66%);
+  animation: auroraDrift 27s ease-in-out infinite;
+}
+
+.aurora-blob--2 {
+  width: 38rem;
+  height: 38rem;
+  top: -8rem;
+  right: -12rem;
+  background: radial-gradient(circle at 62% 38%, var(--aurora-3) 0%, transparent 68%);
+  animation: auroraDriftAlt 33s ease-in-out infinite;
+}
+
+.aurora-blob--3 {
+  width: 30rem;
+  height: 30rem;
+  bottom: -12rem;
+  left: 26%;
+  background: radial-gradient(circle at 50% 50%, var(--aurora-2) 0%, transparent 65%);
+  opacity: 0.34;
+  animation: auroraDrift 39s ease-in-out infinite reverse;
+}
+
+.aurora-blob--4 {
+  width: 22rem;
+  height: 22rem;
+  top: 34%;
+  right: 8%;
+  background: radial-gradient(circle at 50% 50%, var(--aurora-4) 0%, transparent 66%);
+  opacity: 0.24;
+  animation: auroraDriftAlt 45s ease-in-out infinite reverse;
+}
+
+/* Fine film grain keeps the large gradients from banding. */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hairline rules that read as light, not as borders. */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22) 22%,
+    rgba(255, 255, 255, 0.22) 78%,
+    transparent
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+
+.text-shine {
+  background: linear-gradient(
+    100deg,
+    #ffffff 0%,
+    #ffe2d4 16%,
+    var(--aurora-1) 38%,
+    #ffffff 54%,
+    var(--aurora-2) 74%,
+    #ffffff 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineSweep 9s linear infinite;
+}
+
+/* Wraps each animated word so it can be revealed from behind a mask. */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--aurora-1));
+}
+
+/* --------------------------------------------------------------------------
+   Surfaces
+   -------------------------------------------------------------------------- */
+
+.card-dark {
+  position: relative;
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
+  border-radius: 22px;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition:
+    border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-dark:hover {
+  border-color: var(--dark-border-hi);
+  box-shadow:
+    0 0 0 1px rgba(255, 107, 53, 0.16),
+    var(--dark-shadow);
+}
+
+/* Hairline top highlight, like light catching an edge. */
+.card-dark--lit::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  opacity: 0.6;
+}
+
+.pill-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--dark-border);
+  background: var(--dark-surface);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    border-color 0.35s ease,
+    color 0.35s ease,
+    background 0.35s ease;
+}
+
+.pill-dark:hover {
+  border-color: var(--dark-border-hi);
+  color: #fff;
+  background: rgba(255, 107, 53, 0.12);
+}
+
+.btn-glow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  background: linear-gradient(120deg, var(--aurora-1) 0%, var(--aurora-2) 100%);
+  box-shadow: 0 14px 40px -12px rgba(255, 107, 53, 0.62);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 56px -14px rgba(255, 107, 53, 0.75);
+}
+
+.btn-glow:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  border: 1px solid var(--dark-border);
+  background: var(--dark-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: var(--dark-surface-2);
+}
+
+.glow-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  animation: pulseDot 2.6s ease-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   -------------------------------------------------------------------------- */
+
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(14%, 8%, 0) scale(1.14);
+  }
+  66% {
+    transform: translate3d(-9%, 12%, 0) scale(0.94);
+  }
+}
+
+@keyframes auroraDriftAlt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  40% {
+    transform: translate3d(-13%, 11%, 0) scale(0.92);
+  }
+  70% {
+    transform: translate3d(9%, -7%, 0) scale(1.18);
+  }
+}
+
+@keyframes shineSweep {
+  0% {
+    background-position: 180% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(74, 222, 128, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation: floating glass pill over the aurora canvas
+   -------------------------------------------------------------------------- */
+
+html[data-theme="modern"] .retro-nav {
+  padding: 0.85rem 1rem;
+  pointer-events: none;
+}
+
+html[data-theme="modern"] .retro-nav .nav-inner {
+  pointer-events: auto;
+  gap: 1.25rem;
+  padding: 0.5rem 0.55rem 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--dark-border);
+  background: rgba(9, 9, 16, 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 18px 46px -24px rgba(0, 0, 0, 0.92);
+  transition:
+    padding 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* Condenses once the hero starts leaving. */
+html[data-theme="modern"] .nav-inner[data-scrolled="true"] {
+  padding-block: 0.3rem;
+  background: rgba(9, 9, 16, 0.78);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 36px -22px rgba(0, 0, 0, 0.95);
+}
+
+html[data-theme="modern"] .nav-inner .logo,
+html[data-theme="modern"] .nav-inner .logo-head {
+  color: #fff;
+}
+
+html[data-theme="modern"] .nav-inner .logo-dot {
+  color: var(--aurora-1);
+}
+
+html[data-theme="modern"] .nav-link {
+  position: relative;
+  padding-block: 0.2rem;
+  color: rgba(255, 255, 255, 0.66);
+  transition: color 0.3s ease;
+}
+
+html[data-theme="modern"] .nav-link:hover {
+  color: #fff;
+}
+
+/* Scroll-spy marker for the section currently in view. */
+html[data-theme="modern"] .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--aurora-1), var(--aurora-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme="modern"] .nav-link[data-active="true"] {
+  color: #fff;
+}
+
+html[data-theme="modern"] .nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Mobile drawer, light-on-dark to match the pill. */
+html[data-theme="modern"] .mobile-drawer {
+  background: rgba(9, 9, 16, 0.9);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-top: 1px solid var(--dark-border);
+  box-shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.95);
+}
+
+html[data-theme="modern"] .mobile-link {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme="modern"] .mobile-link:hover {
+  color: #fff;
+  background: rgba(255, 107, 53, 0.12);
+}
+
+html[data-theme="modern"] .mobile-toggle {
+  color: rgba(255, 255, 255, 0.8);
+  background: var(--dark-surface);
+  border-color: var(--dark-border);
+}
+
+html[data-theme="modern"] .mobile-social {
+  gap: 0.75rem;
+}
+
+html[data-theme="modern"] .mobile-social-link {
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   Light body sections
+   The hero is a night sky; the body stays light. These give the light
+   sections the same aurora bleed and editorial rhythm without inverting them.
+   -------------------------------------------------------------------------- */
+
+.aurora-light {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(68% 48% at 6% 0%, rgba(255, 107, 53, 0.11) 0%, transparent 60%),
+    radial-gradient(58% 44% at 96% 10%, rgba(225, 29, 72, 0.08) 0%, transparent 60%),
+    radial-gradient(72% 52% at 50% 104%, rgba(124, 58, 237, 0.08) 0%, transparent 62%),
+    var(--background);
+}
+
+.aurora-light--tight {
+  background:
+    radial-gradient(60% 44% at 4% 0%, rgba(255, 107, 53, 0.1) 0%, transparent 60%),
+    radial-gradient(55% 40% at 98% 20%, rgba(225, 29, 72, 0.07) 0%, transparent 60%),
+    var(--background);
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: -1;
+  will-change: transform;
+}
+
+.aurora-orb--warm {
+  width: 26rem;
+  height: 26rem;
+  top: -8rem;
+  right: -6rem;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.2) 0%, transparent 68%);
+  animation: auroraDrift 34s ease-in-out infinite;
+}
+
+.aurora-orb--rose {
+  width: 22rem;
+  height: 22rem;
+  bottom: -7rem;
+  left: -6rem;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.16) 0%, transparent 68%);
+  animation: auroraDriftAlt 41s ease-in-out infinite;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+}
+
+.section-display {
+  font-size: clamp(2.1rem, 5.2vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  color: var(--text);
+}
+
+.section-lede {
+  margin-top: 1.1rem;
+  max-width: 42rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.hairline-dark {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(10, 10, 10, 0.14) 20%,
+    rgba(10, 10, 10, 0.14) 80%,
+    transparent
+  );
+}
+
+/* Light counterpart to .card-dark: same lit-edge idea on a white surface. */
+.card-lit {
+  position: relative;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s ease;
+}
+
+.card-lit:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--accent-border);
+}
+
+.card-lit--lit::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.card-lit--lit:hover::before {
+  opacity: 1;
+}
+
+.tag-lit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 107, 53, 0.07);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Shared section headings
+   Refines the rhythm every modern section inherits from .section-header.
+   -------------------------------------------------------------------------- */
+
+html[data-theme="modern"] .section-header {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+html[data-theme="modern"] .section-title {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--text);
+}
+
+/* A hairline crossed by a glowing node, instead of a solid bar. */
+html[data-theme="modern"] .section-divider {
+  position: relative;
+  width: min(320px, 60%);
+  height: 1px;
+  margin: 0 auto 1.65rem;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(10, 10, 10, 0.16) 18%,
+    rgba(10, 10, 10, 0.16) 82%,
+    transparent
+  );
+}
+
+html[data-theme="modern"] .section-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.14);
+}
+
+html[data-theme="modern"] .section-subtitle {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   Footer: dark aurora bookend, mirroring the hero
+   -------------------------------------------------------------------------- */
+
+html[data-theme="modern"] .footer-card {
+  background:
+    radial-gradient(85% 120% at 50% 118%, rgba(255, 107, 53, 0.13) 0%, transparent 62%),
+    linear-gradient(180deg, #08070f 0%, #05060b 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme="modern"] .footer-social-btn {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+html[data-theme="modern"] .footer-social-btn:hover {
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Education card
+   These names were present in the markup with no matching rules.
+   -------------------------------------------------------------------------- */
+
+html[data-theme="modern"] .education-card {
+  box-shadow: var(--shadow-1);
+}
+
+html[data-theme="modern"] .education-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-2);
+}
+
+html[data-theme="modern"] .education-photo {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-2);
+}
+
+html[data-theme="modern"] .education-badge {
+  position: absolute;
+  bottom: -0.75rem;
+  right: -0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-accent), #f97316);
+  box-shadow: 0 10px 24px rgba(255, 107, 53, 0.4);
+  border: 3px solid var(--surface-solid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .aurora-orb,
+  .text-shine,
+  .glow-dot,
+  .marquee-track {
+    animation: none !important;
+  }
+}

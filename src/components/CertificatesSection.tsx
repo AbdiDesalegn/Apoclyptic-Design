@@ -81,7 +81,8 @@ const CertificatesSection = () => {
   }
 
   return (
-    <section id="certificates" className="pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72">
+    <section id="certificates" className="aurora-light aurora-light--tight pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72">
+      <div className="aurora-orb aurora-orb--warm" aria-hidden="true" />
       <div className="center-section">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-16">
           <motion.div
@@ -91,6 +92,7 @@ const CertificatesSection = () => {
             viewport={{ once: true }}
             className="section-header"
           >
+            <span className="section-eyebrow">Credentials</span>
             <h2 className="section-title">Certificates</h2>
             <div className="section-divider"></div>
             <p className="section-subtitle">

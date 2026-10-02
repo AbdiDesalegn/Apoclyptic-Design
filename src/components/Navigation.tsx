@@ -24,6 +24,27 @@ const Navigation = () => {
   const [isStartMenuOpen, setIsStartMenuOpen] = useState(false);
   const startMenuRef = useRef<HTMLDivElement>(null);
   const [clock, setClock] = useState('');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+
+      // Scroll-spy: the last section whose top has passed the upper third.
+      const probe = window.scrollY + window.innerHeight * 0.33;
+      let current = '';
+      NAVIGATION_ITEMS.forEach((item) => {
+        const el = document.getElementById(item.toLowerCase());
+        if (el && el.offsetTop <= probe) current = item.toLowerCase();
+      });
+      setActiveSection(current);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const updateClock = () => {
@@ -76,7 +97,10 @@ const Navigation = () => {
       className={`retro-nav ${isRetro ? '' : 'modern'}`}
       aria-label="Primary navigation"
     >
-      <div className={`nav-inner ${isRetro ? 'retro-taskbar' : 'modern-bar'}`}>
+      <div
+        className={`nav-inner ${isRetro ? 'retro-taskbar' : 'modern-bar'}`}
+        data-scrolled={isScrolled ? 'true' : 'false'}
+      >
         <div className="nav-left">
           <motion.a
             href="#hero"
@@ -98,6 +122,7 @@ const Navigation = () => {
                   href={`#${item.toLowerCase()}`}
                   onClick={(e) => { e.preventDefault(); goto(`#${item.toLowerCase()}`); }}
                   className="nav-link"
+                  data-active={activeSection === item.toLowerCase() ? 'true' : 'false'}
                 >
                   {item}
                 </a>

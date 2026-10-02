@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, VT323, Press_Start_2P } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import "./globals.css";
+import "./modern.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -116,10 +117,10 @@ export default function RootLayout({
             __html: `(function(){
               try {
                 var stored = localStorage.getItem('theme');
-                var theme = (stored === 'modern' || stored === 'retro') ? stored : 'retro';
+                var theme = (stored === 'modern' || stored === 'retro') ? stored : 'modern';
                 document.documentElement.setAttribute('data-theme', theme);
               } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'retro');
+                document.documentElement.setAttribute('data-theme', 'modern');
               }
             })();`
           }}

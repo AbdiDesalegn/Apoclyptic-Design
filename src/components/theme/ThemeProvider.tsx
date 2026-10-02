@@ -11,7 +11,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'retro',
+  theme: 'modern',
   setTheme: () => {},
   toggleTheme: () => {},
 });
@@ -19,7 +19,7 @@ const ThemeContext = createContext<ThemeContextValue>({
 export const useTheme = () => useContext(ThemeContext);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('retro');
+  const [theme, setThemeState] = useState<Theme>('modern');
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {

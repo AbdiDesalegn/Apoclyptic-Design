@@ -67,7 +67,8 @@ const BlogSection = () => {
   }
 
   return (
-    <section id="blog" className="pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72">
+    <section id="blog" className="aurora-light pt-32 pb-24 sm:pt-40 sm:pb-32 md:pt-48 md:pb-40 lg:pt-56 lg:pb-48 xl:pt-64 xl:pb-56 relative my-32 sm:my-40 md:my-48 lg:my-64 xl:my-72">
+      <div className="aurora-orb aurora-orb--rose" aria-hidden="true" />
       <div className="center-section">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-16">
           <motion.div
@@ -77,6 +78,7 @@ const BlogSection = () => {
             viewport={{ once: true }}
             className="section-header"
           >
+            <span className="section-eyebrow">Writing</span>
             <h2 className="section-title">Latest Articles</h2>
             <div className="section-divider"></div>
             <p className="section-subtitle">
